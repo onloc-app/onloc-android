@@ -21,6 +21,9 @@ import android.icu.util.MeasureUnit
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.SegmentedButton
@@ -38,7 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.onloc.android.R
 import kotlin.math.roundToInt
@@ -89,7 +91,6 @@ fun IntervalPicker(
     onToggleRealTime: (value: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    defaultPadding: Dp = 8.dp,
     onChange: (value: Int) -> Unit = {},
 ) {
     val bestOptionIndex = remember(value) {
@@ -107,53 +108,11 @@ fun IntervalPicker(
             .unitWidth(NumberFormatter.UnitWidth.FULL_NAME)
     }
 
-    Column(modifier = modifier) {
-        MultiChoiceSegmentedButtonRow {
-            timeSteps.forEachIndexed { index, timeStep ->
-                SegmentedButton(
-                    shape = SegmentedButtonDefaults.itemShape(
-                        index = index,
-                        count = timeSteps.size,
-                    ),
-                    checked = timeStep == selectedOption,
-                    onCheckedChange = {
-                        selectedOption = timeStep
-                        onChange(timeStep.bounds.first * timeStep.multiplier)
-                    },
-                    label = {
-                        Text(measureFormat.getUnitDisplayName(timeStep.unit))
-                    },
-                    enabled = enabled && !realTime,
-                    icon = {},
-                )
-            }
-        }
-
-        Slider(
-            value = (value / selectedOption.multiplier).coerceIn(1, selectedOption.bounds.last).toFloat(),
-            onValueChange = {
-                val snapped = (it / selectedOption.stepSize).roundToInt() * selectedOption.stepSize
-                onChange(snapped * selectedOption.multiplier)
-            },
-            colors = SliderDefaults.colors(
-                thumbColor = MaterialTheme.colorScheme.secondary,
-                activeTrackColor = MaterialTheme.colorScheme.secondary,
-                inactiveTickColor = MaterialTheme.colorScheme.secondaryContainer,
-            ),
-            steps = selectedOption.steps.coerceAtLeast(0),
-            valueRange = selectedOption.bounds.first.toFloat()..selectedOption.bounds.last.toFloat(),
-            enabled = enabled && !realTime,
-        )
-        Text(
-            text = numberFormatter
-                .unit(selectedOption.unit)
-                .format(value / selectedOption.multiplier)
-                .toString(),
-        )
-
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(defaultPadding),
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 text = stringResource(R.string.settings_dialog_interval_slider_realtime_label),
@@ -163,6 +122,53 @@ fun IntervalPicker(
                 checked = realTime,
                 onCheckedChange = { onToggleRealTime(!realTime) },
                 enabled = enabled,
+            )
+        }
+
+        if (!realTime) {
+            HorizontalDivider(modifier = Modifier.padding(8.dp))
+
+            MultiChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                timeSteps.forEachIndexed { index, timeStep ->
+                    SegmentedButton(
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = index,
+                            count = timeSteps.size,
+                        ),
+                        checked = timeStep == selectedOption,
+                        onCheckedChange = {
+                            selectedOption = timeStep
+                            onChange(timeStep.bounds.first * timeStep.multiplier)
+                        },
+                        label = {
+                            Text(measureFormat.getUnitDisplayName(timeStep.unit))
+                        },
+                        enabled = enabled,
+                        icon = {},
+                    )
+                }
+            }
+
+            Slider(
+                value = (value / selectedOption.multiplier).coerceIn(1, selectedOption.bounds.last).toFloat(),
+                onValueChange = {
+                    val snapped = (it / selectedOption.stepSize).roundToInt() * selectedOption.stepSize
+                    onChange(snapped * selectedOption.multiplier)
+                },
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.secondary,
+                    activeTrackColor = MaterialTheme.colorScheme.secondary,
+                    inactiveTickColor = MaterialTheme.colorScheme.secondaryContainer,
+                ),
+                steps = selectedOption.steps.coerceAtLeast(0),
+                valueRange = selectedOption.bounds.first.toFloat()..selectedOption.bounds.last.toFloat(),
+                enabled = enabled,
+            )
+            Text(
+                text = numberFormatter
+                    .unit(selectedOption.unit)
+                    .format(value / selectedOption.multiplier)
+                    .toString(),
             )
         }
     }
