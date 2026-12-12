@@ -24,6 +24,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,6 +45,7 @@ import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -109,6 +111,7 @@ import dev.sargunv.maplibrecompose.material3.controls.ScaleBar
 import io.github.dellisd.spatialk.geojson.BoundingBox
 import io.github.dellisd.spatialk.geojson.Position
 import kotlinx.coroutines.launch
+import org.unifiedpush.android.connector.UnifiedPush
 import java.lang.System.currentTimeMillis
 
 private const val MAP_MOVE_BUFFER = 300
@@ -152,6 +155,7 @@ fun LocationScreen(viewModel: LocationViewModel, modifier: Modifier = Modifier) 
     val focusedDevice by remember { derivedStateOf { (devices + sharedDevices).find { it.id == focusedDeviceId } } }
     var notificationGranted by remember { mutableStateOf(PostNotificationPermission().isGranted(context)) }
     var locationGranted by remember { mutableStateOf(LocationPermission().isGranted(context)) }
+    var hasUnifiedPushProvider by remember { mutableStateOf(UnifiedPush.getDistributors(context).isNotEmpty()) }
     var lastGestureEnd by remember { mutableLongStateOf(0L) }
     var attributionExpanded by remember { mutableStateOf(false) }
 
@@ -165,6 +169,7 @@ fun LocationScreen(viewModel: LocationViewModel, modifier: Modifier = Modifier) 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         notificationGranted = PostNotificationPermission().isGranted(context)
         locationGranted = LocationPermission().isGranted(context)
+        hasUnifiedPushProvider = UnifiedPush.getDistributors(context).isNotEmpty()
     }
 
     // Start/stop tracking location.
@@ -337,7 +342,7 @@ fun LocationScreen(viewModel: LocationViewModel, modifier: Modifier = Modifier) 
                         enabled = !locationServiceRunning,
                     ) {
                         if (selectedDevice == null) {
-                            Text(stringResource(R.string.main_device_button_label))
+                            Text(stringResource(R.string.main_device_selection_action))
                         } else {
                             Text(selectedDevice!!.name)
                         }
@@ -375,7 +380,7 @@ fun LocationScreen(viewModel: LocationViewModel, modifier: Modifier = Modifier) 
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                     )
                     Text(
-                        text = stringResource(R.string.device_sheet_actions_title),
+                        text = stringResource(R.string.device_actions_title),
                         style = MaterialTheme.typography.titleLarge,
                     )
                     DeviceActions(
@@ -386,7 +391,7 @@ fun LocationScreen(viewModel: LocationViewModel, modifier: Modifier = Modifier) 
                         onNavigate = { openNavigationApp(it) },
                     )
                     Text(
-                        text = stringResource(R.string.device_sheet_information_title),
+                        text = stringResource(R.string.device_information_title),
                         style = MaterialTheme.typography.titleLarge,
                     )
                     DeviceInformation(
@@ -516,13 +521,30 @@ fun LocationScreen(viewModel: LocationViewModel, modifier: Modifier = Modifier) 
                     .padding(16.dp)
                     .padding(bottom = 48.dp),
             ) {
-                if (!locationServiceRunning) {
-                    Card(modifier = Modifier.align(Alignment.BottomCenter)) {
-                        Text(
-                            text = stringResource(R.string.main_location_service_stopped),
-                            modifier = Modifier.padding(16.dp),
-                            color = MaterialTheme.colorScheme.error,
-                        )
+                Column(modifier = Modifier.align(Alignment.BottomCenter), verticalArrangement = spacedBy(8.dp)) {
+                    if (!hasUnifiedPushProvider) {
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                            ),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.main_no_unified_push_warning),
+                                modifier = Modifier.padding(16.dp),
+                            )
+                        }
+                    }
+                    if (!locationServiceRunning) {
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                            ),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.main_location_service_stopped_warning),
+                                modifier = Modifier.padding(16.dp),
+                            )
+                        }
                     }
                 }
 

@@ -2,64 +2,67 @@
 <resources>
     <string name="app_name">Onloc</string>
 
-    <string name="title_activity_location">Location Activity</string>
-    <string name="title_activity_login">Login Activity</string>
-    <string name="title_activity_ringer">Ringer Activity</string>
-    <string name="title_activity_offline">Offline Activity</string>
+    <string name="location_activity_title">Location Activity</string>
+    <string name="login_activity_title">Login Activity</string>
+    <string name="ringer_activity_title">Ringer Activity</string>
+    <string name="offline_activity_title">Offline Activity</string>
 
-    <string name="login_username_field_label">Username</string>
-    <string name="login_password_field_label">Password</string>
-    <string name="login_url_field_label">Server\'s URL</string>
-    <string name="login_found_servers_button">Show found servers</string>
+    <string name="login_username_label">Username</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_url_label">Server\'s URL</string>
+    <string name="login_found_servers_action">Show found servers</string>
     <string name="login_found_servers_title">Found servers</string>
     <string name="login_title">Onloc</string>
     <string name="login_description">Log into an instance</string>
-    <string name="login_submit_button_label">Login</string>
-    <string name="login_error_invalid_credentials">Invalid credentials</string>
-    <string name="login_error_server">Server error (%1$d)</string>
-    <string name="login_enable_network_discovery">Enable network discovery</string>
-    <string name="login_continue_button">Continue</string>
-    <string name="login_url_required">URL is required</string>
-    <string name="login_invalid_url">Invalid URL</string>
-    <string name="login_username_required">Username required</string>
-    <string name="login_password_required">Password required</string>
-    <string name="login_selected_server">Selected server</string>
+    <string name="login_submit_action">Login</string>
+    <string name="login_invalid_credentials_error">Invalid credentials</string>
+    <string name="login_server_error">Server error (%1$d)</string>
+    <string name="login_network_discovery_label">Enable network discovery</string>
+    <string name="login_continue_action">Continue</string>
+    <string name="login_url_required_error">URL is required</string>
+    <string name="login_invalid_url_error">Invalid URL</string>
+    <string name="login_username_required_error">Username required</string>
+    <string name="login_password_required_error">Password required</string>
+    <string name="login_selected_server_label">Selected server</string>
 
     <string name="main_title">Onloc</string>
     <string name="main_service_status_no_selection">No device selected</string>
     <string name="main_service_status_missing_permissions">Required permissions missing</string>
-    <string name="main_location_service_stopped">Location service stopped. Your data is not being
+    <string name="main_location_service_stopped_warning">Location service stopped. Your data is not being
         uploaded.
     </string>
-    <string name="main_device_button_label">Select a device</string>
-    <string name="avatar_dialog_title">Account</string>
-    <string name="avatar_logout_button_label">Logout</string>
-    <string name="device_actions_ring">Ring</string>
-    <string name="device_actions_lock">Lock</string>
-    <string name="device_actions_flash">Flash</string>
-    <string name="device_actions_navigate">Make route</string>
-    <string name="main_location_service_switch_label">Location service</string>
-    <string name="main_settings_header">Settings</string>
-    <string name="permissions_header">Features and Permissions</string>
-    <string name="generic_close_button">Close</string>
-    <string name="device_sheet_actions_title">Actions</string>
-    <string name="device_sheet_information_title">Information</string>
+    <string name="main_no_unified_push_warning">Unified Push is not set up. This device cannot receive remote
+        commands.
+    </string>
+    <string name="main_device_selection_action">Select a device</string>
+    <string name="account_title">Account</string>
+    <string name="account_logout_action">Logout</string>
+    <string name="device_action_ring">Ring</string>
+    <string name="device_action_lock">Lock</string>
+    <string name="device_action_flash">Flash</string>
+    <string name="device_action_navigate">Make route</string>
+    <string name="main_location_service_label">Location service</string>
+    <string name="settings_title">Settings</string>
+    <string name="permissions_title">Features and Permissions</string>
+    <string name="action_close">Close</string>
+    <string name="device_actions_title">Actions</string>
+    <string name="device_information_title">Information</string>
 
-    <string name="settings_dialog_interval_slider_label">Interval between uploads</string>
-    <string name="settings_dialog_interval_slider_realtime_label">Use real-time updates</string>
-    <string name="settings_dialog_quality_label">Location quality</string>
+    <string name="settings_upload_interval_label">Interval between uploads</string>
+    <string name="settings_realtime_updates_label">Use real-time updates</string>
+    <string name="settings_location_quality_label">Location quality</string>
 
-    <string name="quality_high_accuracy">High</string>
-    <string name="quality_balance_power_accuracy">Balance</string>
-    <string name="quality_low_power">Low</string>
+    <string name="location_quality_option_high_accuracy">High</string>
+    <string name="location_quality_option_balanced">Balance</string>
+    <string name="location_quality_option_low_power">Low</string>
 
     <!-- Offline -->
     <string name="offline_title">Connection to the server was lost</string>
-    <string name="offline_retry_button_label">Retry</string>
-    <string name="offline_logout_button_label">Logout</string>
+    <string name="offline_retry_action">Retry</string>
+    <string name="offline_logout_action">Logout</string>
 
     <!-- Permissions -->
-    <string name="permissions_background_location_header">Background Location</string>
+    <string name="permissions_background_location_title">Background Location</string>
     <string name="permissions_background_location_description">
         Allows the app to share your device\'s location with the server even when the app is not in
         use.
@@ -68,51 +71,51 @@
     <string name="permissions_location_label">Location</string>
     <string name="permissions_do_not_disturb_label">Do Not Disturb access</string>
     <string name="permissions_overlay_label">Display over other apps</string>
-    <string name="permissions_ring_header">Ring Device</string>
+    <string name="permissions_ring_title">Ring Device</string>
     <string name="permissions_ring_description">
         The app will listen for commands from the server and ring when commanded to.
     </string>
-    <string name="permissions_grant_button_label">Grant</string>
-    <string name="permissions_granted_button_label">Granted</string>
-    <string name="permissions_learn_more_button_label">Learn more</string>
-    <string name="permissions_registered_button_label">Registered</string>
+    <string name="permissions_grant_action">Grant</string>
+    <string name="permissions_granted_status">Granted</string>
+    <string name="permissions_learn_more_action">Learn more</string>
+    <string name="permissions_registered_status">Registered</string>
     <string name="permissions_admin_label">Device Admin</string>
-    <string name="permissions_lock_header">Lock Device</string>
+    <string name="permissions_lock_title">Lock Device</string>
     <string name="permissions_lock_description">Allows the app to remotely lock your device if it is
         lost or stolen.
     </string>
-    <string name="permissions_flash_header">Flash Device</string>
+    <string name="permissions_flash_title">Flash Device</string>
     <string name="permissions_flash_description">Toggles the flashlight for a short period.</string>
     <string name="permissions_unified_push_label">Unified Push</string>
-    <string name="permissions_battery_optimization_header">Disable Battery Optimization</string>
+    <string name="permissions_battery_optimization_title">Disable Battery Optimization</string>
     <string name="permissions_battery_optimization_description">Battery optimization can stop the
         app while it\'s
         working in the background. This will stop the core functionalities of the app such as
         background location
         tracking and remote control.
     </string>
-    <string name="permissions_disable_button_label">Disable</string>
+    <string name="permissions_battery_optimization_action">Disable</string>
 
     <!-- Services -->
     <string name="service_location_channel_name">Location Service</string>
-    <string name="service_location_start_notification_title">Location Service Started</string>
-    <string name="service_location_start_notification_description">Tracking your location in the
+    <string name="service_location_started_notification_title">Location Service Started</string>
+    <string name="service_location_started_notification_text">Tracking your location in the
         background
     </string>
-    <string name="service_location_stop_notification_title">Location Service Stopped</string>
-    <string name="service_location_stop_notification_description">
+    <string name="service_location_stopped_notification_title">Location Service Stopped</string>
+    <string name="service_location_stopped_notification_text">
         The location tracking service has been stopped
     </string>
 
     <string name="lock_screen_notification_title">Information</string>
 
     <!-- Device information -->
-    <string name="device_info_battery_level">Battery Level</string>
-    <string name="device_info_charging">Charging</string>
-    <string name="device_info_owner">Owner</string>
-    <string name="device_info_latest_location">Latest Location</string>
+    <string name="device_information_battery_level">Battery Level</string>
+    <string name="device_information_charging">Charging</string>
+    <string name="device_information_owner">Owner</string>
+    <string name="device_information_latest_location">Latest Location</string>
 
     <!-- Generic values -->
-    <string name="value_true">True</string>
-    <string name="value_false">False</string>
+    <string name="common_true">True</string>
+    <string name="common_false">False</string>
 </resources>

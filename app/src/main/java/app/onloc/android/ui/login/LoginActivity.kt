@@ -216,8 +216,8 @@ fun ServerUrlScreen(
 
     var url by rememberSaveable { mutableStateOf(storedUrl) }
     var urlError by rememberSaveable { mutableStateOf<String?>(null) }
-    val urlRequiredMessage = stringResource(R.string.login_url_required)
-    val invalidUrlMessage = stringResource(R.string.login_invalid_url)
+    val urlRequiredMessage = stringResource(R.string.login_url_required_error)
+    val invalidUrlMessage = stringResource(R.string.login_invalid_url_error)
 
     var generalError by rememberSaveable { mutableStateOf<String?>(null) }
     var loading by rememberSaveable { mutableStateOf(false) }
@@ -313,7 +313,7 @@ fun ServerUrlScreen(
             OutlinedTextField(
                 value = url,
                 onValueChange = { url = it },
-                label = { Text(stringResource(R.string.login_url_field_label)) },
+                label = { Text(stringResource(R.string.login_url_label)) },
                 singleLine = true,
                 enabled = !loading,
                 isError = urlError != null,
@@ -333,7 +333,7 @@ fun ServerUrlScreen(
                 Button(onClick = {
                     activity?.let { LocalNetworkAccessPermission().request(it) }
                 }) {
-                    Text(text = stringResource(R.string.login_enable_network_discovery))
+                    Text(text = stringResource(R.string.login_network_discovery_label))
                 }
             } else {
                 if (servers.isNotEmpty()) {
@@ -396,7 +396,7 @@ fun ServerUrlScreen(
                 if (loading) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
                 } else {
-                    Text(text = stringResource(R.string.login_continue_button))
+                    Text(text = stringResource(R.string.login_continue_action))
                 }
             }
         }
@@ -413,11 +413,11 @@ fun CredentialsScreen(
 ) {
     var username by rememberSaveable { mutableStateOf("") }
     var usernameError by rememberSaveable { mutableStateOf<String?>(null) }
-    val usernameRequiredMessage = stringResource(R.string.login_username_required)
+    val usernameRequiredMessage = stringResource(R.string.login_username_required_error)
 
     var password by rememberSaveable { mutableStateOf("") }
     var passwordError by rememberSaveable { mutableStateOf<String?>(null) }
-    val passwordRequiredMessage = stringResource(R.string.login_password_required)
+    val passwordRequiredMessage = stringResource(R.string.login_password_required_error)
 
     fun handleLogin() {
         usernameError = null
@@ -468,7 +468,7 @@ fun CredentialsScreen(
                 Icon(Icons.Outlined.Lan, null, modifier = Modifier.size(64.dp))
                 Column(horizontalAlignment = Alignment.Start) {
                     Text(
-                        text = stringResource(R.string.login_selected_server),
+                        text = stringResource(R.string.login_selected_server_label),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
@@ -487,7 +487,7 @@ fun CredentialsScreen(
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
-                    label = { Text(stringResource(R.string.login_username_field_label)) },
+                    label = { Text(stringResource(R.string.login_username_label)) },
                     singleLine = true,
                     enabled = loginState !is LoginState.Loading,
                     isError = usernameError != null,
@@ -533,7 +533,7 @@ fun CredentialsScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 if (loginState !is LoginState.Loading) {
-                    Text(stringResource(R.string.login_submit_button_label))
+                    Text(stringResource(R.string.login_submit_action))
                 } else {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
                 }

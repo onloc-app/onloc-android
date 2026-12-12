@@ -98,7 +98,7 @@ fun SettingsDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Close,
-                        contentDescription = stringResource(R.string.generic_close_button),
+                        contentDescription = stringResource(R.string.action_close),
                         tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
@@ -116,7 +116,7 @@ fun SettingsDialog(
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
                             Text(
-                                text = stringResource(R.string.main_location_service_switch_label),
+                                text = stringResource(R.string.main_location_service_label),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = if (!canStartLocationService) {
                                     MaterialTheme.colorScheme.onBackground
@@ -143,7 +143,7 @@ fun SettingsDialog(
                     }
 
                     Text(
-                        text = stringResource(R.string.main_settings_header),
+                        text = stringResource(R.string.settings_title),
                         style = MaterialTheme.typography.titleLarge,
                     )
 
@@ -151,7 +151,7 @@ fun SettingsDialog(
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        SettingCard(title = stringResource(R.string.settings_dialog_interval_slider_label)) {
+                        SettingCard(title = stringResource(R.string.settings_upload_interval_label)) {
                             IntervalPicker(
                                 value = locationUpdateInterval,
                                 realTime = realTime,
@@ -160,7 +160,7 @@ fun SettingsDialog(
                                 onChange = onLocationUpdateIntervalChange,
                             )
                         }
-                        SettingCard(title = stringResource(R.string.settings_dialog_quality_label)) {
+                        SettingCard(title = stringResource(R.string.settings_location_quality_label)) {
                             QualityPicker(
                                 quality = quality,
                                 onQualityChange = onQualityChange,
@@ -171,7 +171,7 @@ fun SettingsDialog(
                     }
 
                     Text(
-                        text = stringResource(R.string.permissions_header),
+                        text = stringResource(R.string.permissions_title),
                         style = MaterialTheme.typography.titleLarge,
                     )
 

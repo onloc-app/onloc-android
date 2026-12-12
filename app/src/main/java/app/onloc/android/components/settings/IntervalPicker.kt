@@ -115,7 +115,7 @@ fun IntervalPicker(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = stringResource(R.string.settings_dialog_interval_slider_realtime_label),
+                text = stringResource(R.string.settings_realtime_updates_label),
                 style = MaterialTheme.typography.titleMedium,
             )
             Switch(

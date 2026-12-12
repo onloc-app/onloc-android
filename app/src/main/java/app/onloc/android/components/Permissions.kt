@@ -86,7 +86,7 @@ fun Permissions(modifier: Modifier = Modifier, onPermissionsChange: () -> Unit =
         ) {
             if (!batteryOptimizationDisabled) {
                 FeatureCard(
-                    name = stringResource(R.string.permissions_battery_optimization_header),
+                    name = stringResource(R.string.permissions_battery_optimization_title),
                     description = stringResource(R.string.permissions_battery_optimization_description),
                     modifier = Modifier.border(
                         width = 1.dp,
@@ -97,13 +97,13 @@ fun Permissions(modifier: Modifier = Modifier, onPermissionsChange: () -> Unit =
                     Button(
                         onClick = { BatteryOptimizationPermission().request(activity) },
                     ) {
-                        Text(text = stringResource(R.string.permissions_disable_button_label))
+                        Text(text = stringResource(R.string.permissions_battery_optimization_action))
                     }
                 }
             }
 
             FeatureCard(
-                name = stringResource(R.string.permissions_background_location_header),
+                name = stringResource(R.string.permissions_background_location_title),
                 description = stringResource(R.string.permissions_background_location_description),
                 isGranted = notificationsGranted && locationGranted,
             ) {
@@ -128,7 +128,7 @@ fun Permissions(modifier: Modifier = Modifier, onPermissionsChange: () -> Unit =
             }
 
             FeatureCard(
-                name = stringResource(R.string.permissions_ring_header),
+                name = stringResource(R.string.permissions_ring_title),
                 description = stringResource(R.string.permissions_ring_description),
                 isGranted = notificationsGranted && doNotDisturbGranted && overlayGranted && hasUnifiedPushProvider,
                 onGrant = { ServiceManager.startUnifiedPushConnection(context) },
@@ -164,7 +164,7 @@ fun Permissions(modifier: Modifier = Modifier, onPermissionsChange: () -> Unit =
             }
 
             FeatureCard(
-                name = stringResource(R.string.permissions_lock_header),
+                name = stringResource(R.string.permissions_lock_title),
                 description = stringResource(R.string.permissions_lock_description),
                 isGranted = notificationsGranted && adminGranted && hasUnifiedPushProvider,
                 onGrant = { ServiceManager.startUnifiedPushConnection(context) },
@@ -191,7 +191,7 @@ fun Permissions(modifier: Modifier = Modifier, onPermissionsChange: () -> Unit =
             }
 
             FeatureCard(
-                name = stringResource(R.string.permissions_flash_header),
+                name = stringResource(R.string.permissions_flash_title),
                 description = stringResource(R.string.permissions_flash_description),
                 isGranted = hasUnifiedPushProvider,
                 onGrant = { ServiceManager.startUnifiedPushConnection(context) },

@@ -75,8 +75,8 @@ object NotificationFactory {
         notificationManager.createNotificationChannel(channel)
 
         return NotificationCompat.Builder(context, channelId)
-            .setContentTitle(context.getString(R.string.service_location_start_notification_title))
-            .setContentText(context.getString(R.string.service_location_start_notification_description))
+            .setContentTitle(context.getString(R.string.service_location_started_notification_title))
+            .setContentText(context.getString(R.string.service_location_started_notification_text))
             .setSmallIcon(android.R.drawable.ic_menu_mylocation)
             .build()
     }
@@ -96,8 +96,8 @@ object NotificationFactory {
 
         return NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_alert)
-            .setContentTitle(context.getString(R.string.service_location_stop_notification_title))
-            .setContentText(context.getString(R.string.service_location_stop_notification_description))
+            .setContentTitle(context.getString(R.string.service_location_stopped_notification_title))
+            .setContentText(context.getString(R.string.service_location_stopped_notification_text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .build()
     }

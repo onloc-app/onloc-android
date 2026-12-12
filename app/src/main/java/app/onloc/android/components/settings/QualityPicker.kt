@@ -53,13 +53,13 @@ fun QualityPicker(
                         Text(
                             when (option) {
                                 LocationRequest.QUALITY_HIGH_ACCURACY ->
-                                    stringResource(R.string.quality_high_accuracy)
+                                    stringResource(R.string.location_quality_option_high_accuracy)
 
                                 LocationRequest.QUALITY_BALANCED_POWER_ACCURACY ->
-                                    stringResource(R.string.quality_balance_power_accuracy)
+                                    stringResource(R.string.location_quality_option_balanced)
 
                                 else ->
-                                    stringResource(R.string.quality_low_power)
+                                    stringResource(R.string.location_quality_option_low_power)
                             },
                         )
                     },

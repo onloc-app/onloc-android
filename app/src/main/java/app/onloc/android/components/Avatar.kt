@@ -61,14 +61,14 @@ fun Avatar(user: User?, serverUrl: String?, onLogout: () -> Unit, modifier: Modi
         if (user?.avatar != null && serverUrl != null) {
             AsyncImage(
                 model = "$serverUrl/${user.avatar.url}",
-                contentDescription = stringResource(R.string.avatar_dialog_title),
+                contentDescription = stringResource(R.string.account_title),
                 contentScale = ContentScale.Crop,
                 modifier = modifier.aspectRatio(1f).clip(CircleShape),
             )
         } else {
             Icon(
                 imageVector = if (filled) Icons.Filled.AccountCircle else Icons.Outlined.AccountCircle,
-                contentDescription = stringResource(R.string.avatar_dialog_title),
+                contentDescription = stringResource(R.string.account_title),
                 modifier = modifier,
             )
         }
@@ -105,13 +105,13 @@ fun Avatar(user: User?, serverUrl: String?, onLogout: () -> Unit, modifier: Modi
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.generic_close_button),
+                                contentDescription = stringResource(R.string.action_close),
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )
                         }
 
                         Text(
-                            text = stringResource(R.string.avatar_dialog_title),
+                            text = stringResource(R.string.account_title),
                             modifier = Modifier.align(Alignment.Center),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.titleLarge,
@@ -139,7 +139,7 @@ fun Avatar(user: User?, serverUrl: String?, onLogout: () -> Unit, modifier: Modi
                         }
 
                         Button(onClick = onLogout) {
-                            Text(stringResource(R.string.avatar_logout_button_label))
+                            Text(stringResource(R.string.account_logout_action))
                         }
                     }
                 }

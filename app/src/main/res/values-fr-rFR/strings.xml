@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Onloc</string>
-    <string name="title_activity_location">Activité de localisation</string>
-    <string name="title_activity_login">Activité de connexion</string>
-    <string name="title_activity_ringer">Activité de sonnerie</string>
-    <string name="title_activity_offline">Activité hors ligne</string>
-    <string name="login_username_field_label">Nom d\'utilisateur</string>
-    <string name="login_password_field_label">Mot de passe</string>
-    <string name="login_url_field_label">URL du serveur</string>
-    <string name="login_found_servers_button">Afficher les serveurs trouvés</string>
+    <string name="location_activity_title">Activité de localisation</string>
+    <string name="login_activity_title">Activité de connexion</string>
+    <string name="ringer_activity_title">Activité de sonnerie</string>
+    <string name="offline_activity_title">Activité hors ligne</string>
+    <string name="login_username_label">Nom d\'utilisateur</string>
+    <string name="login_password_label">Mot de passe</string>
+    <string name="login_url_label">URL du serveur</string>
+    <string name="login_found_servers_action">Afficher les serveurs trouvés</string>
     <string name="login_found_servers_title">Serveurs trouvés</string>
     <string name="login_title">Onloc</string>
     <string name="login_description">Connectez-vous à une instance</string>
-    <string name="login_submit_button_label">Se connecter</string>
-    <string name="login_error_invalid_credentials">Identifiants invalides</string>
-    <string name="login_error_server">Erreur serveur (%1$d)</string>
+    <string name="login_submit_action">Se connecter</string>
+    <string name="login_invalid_credentials_error">Identifiants invalides</string>
+    <string name="login_server_error">Erreur serveur (%1$d)</string>
     <string name="main_title">Onloc</string>
     <string name="main_service_status_no_selection">Aucun appareil sélectionné</string>
     <string name="main_service_status_missing_permissions">Autorisations obligatoires manquantes</string>
-    <string name="main_device_button_label">Sélectionner un appareil</string>
-    <string name="avatar_dialog_title">Compte</string>
-    <string name="avatar_logout_button_label">Se déconnecter</string>
-    <string name="generic_close_button">Fermer</string>
-    <string name="main_location_service_switch_label">Service de localisation</string>
-    <string name="main_settings_header">Paramètres</string>
-    <string name="permissions_header">Fonctionnalités et autorisations</string>
-    <string name="settings_dialog_interval_slider_label">Intervalle entre les téléversements</string>
-    <string name="settings_dialog_interval_slider_realtime_label">Utilisez les mises à jour en temps
+    <string name="main_device_selection_action">Sélectionner un appareil</string>
+    <string name="account_title">Compte</string>
+    <string name="account_logout_action">Se déconnecter</string>
+    <string name="action_close">Fermer</string>
+    <string name="main_location_service_label">Service de localisation</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="permissions_title">Fonctionnalités et autorisations</string>
+    <string name="settings_upload_interval_label">Intervalle entre les téléversements</string>
+    <string name="settings_realtime_updates_label">Utilisez les mises à jour en temps
         réel</string>
     <!-- Permissions -->
-    <string name="offline_retry_button_label">Réessayer</string>
-    <string name="offline_logout_button_label">Se déconnecter</string>
-    <string name="permissions_background_location_header">Localisation en arrière-plan</string>
+    <string name="offline_retry_action">Réessayer</string>
+    <string name="offline_logout_action">Se déconnecter</string>
+    <string name="permissions_background_location_title">Localisation en arrière-plan</string>
     <string name="permissions_background_location_description">
         Permet à l\'application de partager l\'emplacement de votre appareil avec le serveur même
         lorsque l\'application
@@ -41,47 +41,47 @@
     <string name="permissions_location_label">Localisation</string>
     <string name="permissions_do_not_disturb_label">Accès au mode Ne pas déranger</string>
     <string name="permissions_overlay_label">Afficher par-dessus les autres applications</string>
-    <string name="permissions_ring_header">Faire sonner l\'appareil</string>
+    <string name="permissions_ring_title">Faire sonner l\'appareil</string>
     <string name="permissions_ring_description">
         L\'application écoute les commandes envoyées par le serveur et déclenche la sonnerie quand
         elle en reçoit
         l\'instruction.
     </string>
-    <string name="permissions_grant_button_label">Accorder</string>
-    <string name="permissions_granted_button_label">Accordé</string>
+    <string name="permissions_grant_action">Accorder</string>
+    <string name="permissions_granted_status">Accordé</string>
     <!-- Services -->
     <string name="service_location_channel_name">Service de localisation</string>
-    <string name="service_location_start_notification_title">Service de localisation démarré</string>
-    <string name="service_location_start_notification_description">Suivi de votre localisation en
+    <string name="service_location_started_notification_title">Service de localisation démarré</string>
+    <string name="service_location_started_notification_text">Suivi de votre localisation en
         arrière-plan</string>
-    <string name="service_location_stop_notification_title">Service de localisation arrêté</string>
-    <string name="service_location_stop_notification_description">
+    <string name="service_location_stopped_notification_title">Service de localisation arrêté</string>
+    <string name="service_location_stopped_notification_text">
         Le service de suivi de localisation a été arrêté
     </string>
     <string name="permissions_admin_label">Administrateur de l\'appareil</string>
-    <string name="permissions_lock_header">Verouiller l\'appareil</string>
+    <string name="permissions_lock_title">Verouiller l\'appareil</string>
     <string name="permissions_lock_description">Autorise l’application à verrouiller l’appareil et à
         afficher un message
         en cas de perte ou de vol.
     </string>
     <string name="lock_screen_notification_title">Information</string>
     <string name="offline_title">La connexion au serveur a été perdue</string>
-    <string name="device_actions_ring">Sonner</string>
-    <string name="device_actions_lock">Verrouiller</string>
-    <string name="device_actions_flash">Flash</string>
-    <string name="device_actions_navigate">Itinéraire</string>
-    <string name="main_location_service_stopped">Le service de localisation s\'est arrêté. Vos
+    <string name="device_action_ring">Sonner</string>
+    <string name="device_action_lock">Verrouiller</string>
+    <string name="device_action_flash">Flash</string>
+    <string name="device_action_navigate">Itinéraire</string>
+    <string name="main_location_service_stopped_warning">Le service de localisation s\'est arrêté. Vos
         données ne sont pas téléversées.</string>
-    <string name="permissions_battery_optimization_header">Désactiver l\'optimisation de la batterie</string>
+    <string name="permissions_battery_optimization_title">Désactiver l\'optimisation de la batterie</string>
     <string name="permissions_battery_optimization_description">L\'optimisation de la batterie peut
         interrompre l\'application lorsqu\'elle fonctionne en arrière-plan. Cela empêchera les
         fonctionnalités principales de l\'application, telles que le suivi de la localisation en
         arrière-plan et le contrôle à distance.</string>
-    <string name="permissions_disable_button_label">Désactiver</string>
-    <string name="device_info_battery_level">Niveau de la batterie</string>
-    <string name="device_info_charging">Charge</string>
-    <string name="device_info_owner">Propriétaire</string>
-    <string name="device_info_latest_location">Dernière localisation</string>
-    <string name="value_true">Vrai</string>
-    <string name="value_false">Faux</string>
+    <string name="permissions_battery_optimization_action">Désactiver</string>
+    <string name="device_information_battery_level">Niveau de la batterie</string>
+    <string name="device_information_charging">Charge</string>
+    <string name="device_information_owner">Propriétaire</string>
+    <string name="device_information_latest_location">Dernière localisation</string>
+    <string name="common_true">Vrai</string>
+    <string name="common_false">Faux</string>
 </resources>

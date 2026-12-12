@@ -41,13 +41,13 @@
         <activity
                 android:name=".ui.login.LoginActivity"
                 android:exported="false"
-                android:label="@string/title_activity_login"
+                android:label="@string/login_activity_title"
                 android:theme="@style/Theme.OnlocAndroid"/>
         <activity
                 android:name=".ui.ringer.RingerActivity"
                 android:excludeFromRecents="true"
                 android:exported="true"
-                android:label="@string/title_activity_ringer"
+                android:label="@string/ringer_activity_title"
                 android:launchMode="singleTop"
                 android:showWhenLocked="true"
                 android:theme="@style/Theme.OnlocAndroid"
@@ -56,7 +56,7 @@
         <activity
                 android:name=".ui.location.LocationActivity"
                 android:exported="false"
-                android:label="@string/title_activity_location"
+                android:label="@string/location_activity_title"
                 android:theme="@style/Theme.OnlocAndroid"/>
         <activity
                 android:name=".ui.main.MainActivity"
@@ -71,7 +71,7 @@
         <activity
                 android:name=".ui.offline.OfflineActivity"
                 android:exported="false"
-                android:label="@string/title_activity_offline"
+                android:label="@string/offline_activity_title"
                 android:theme="@style/Theme.OnlocAndroid"/>
 
         <service

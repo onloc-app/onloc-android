@@ -44,11 +44,11 @@ class AuthApiService(private val context: Context, url: String) {
             HttpStatusCode.OK -> response.body<LoginResponse>()
 
             HttpStatusCode.Unauthorized -> throw ApiException(
-                context.getString(R.string.login_error_invalid_credentials),
+                context.getString(R.string.login_invalid_credentials_error),
             )
 
             else -> throw ApiException(
-                context.getString(R.string.login_error_server, response.status.value),
+                context.getString(R.string.login_server_error, response.status.value),
             )
         }
     }

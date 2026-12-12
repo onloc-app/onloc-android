@@ -68,9 +68,9 @@ fun UnifiedPushCard(modifier: Modifier = Modifier) {
         ) {
             Text(
                 if (hasUnifiedPushProvider) {
-                    stringResource(R.string.permissions_registered_button_label)
+                    stringResource(R.string.permissions_registered_status)
                 } else {
-                    stringResource(R.string.permissions_learn_more_button_label)
+                    stringResource(R.string.permissions_learn_more_action)
                 },
             )
         }

@@ -57,7 +57,7 @@ fun ServerDiscoveryButton(
         modifier = modifier.padding(bottom = 8.dp),
         onClick = { showDialog = true },
     ) {
-        Text(text = stringResource(id = R.string.login_found_servers_button))
+        Text(text = stringResource(id = R.string.login_found_servers_action))
     }
 
     if (showDialog) {

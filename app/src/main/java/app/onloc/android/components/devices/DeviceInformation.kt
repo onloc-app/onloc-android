@@ -59,16 +59,16 @@ fun DeviceInformation(device: Device, modifier: Modifier = Modifier, currentUser
             // Only show the owner row for shared devices
             if (currentUser.id != device.userId) {
                 InformationRow(
-                    title = stringResource(R.string.device_info_owner),
+                    title = stringResource(R.string.device_information_owner),
                     value = user.username,
                     icon = Icons.Outlined.AccountCircle,
-                    iconDescription = stringResource(R.string.device_info_owner),
+                    iconDescription = stringResource(R.string.device_information_owner),
                 )
             }
         }
         device.latestLocation?.battery?.let {
             InformationRow(
-                title = stringResource(R.string.device_info_battery_level),
+                title = stringResource(R.string.device_information_battery_level),
                 value = "$it%",
                 icon = when {
                     it <= 5 -> Icons.Outlined.Battery0Bar
@@ -80,15 +80,15 @@ fun DeviceInformation(device: Device, modifier: Modifier = Modifier, currentUser
                     it <= 90 -> Icons.Outlined.Battery6Bar
                     else -> Icons.Outlined.BatteryFull
                 },
-                iconDescription = stringResource(R.string.device_info_battery_level),
+                iconDescription = stringResource(R.string.device_information_battery_level),
             )
         }
         device.latestLocation?.charging?.let {
             InformationRow(
-                title = stringResource(R.string.device_info_charging),
-                value = if (it) stringResource(R.string.value_true) else stringResource(R.string.value_false),
+                title = stringResource(R.string.device_information_charging),
+                value = if (it) stringResource(R.string.common_true) else stringResource(R.string.common_false),
                 icon = Icons.Outlined.ElectricBolt,
-                iconDescription = stringResource(R.string.device_info_charging),
+                iconDescription = stringResource(R.string.device_information_charging),
             )
         }
         device.latestLocation?.createdAt?.let {
@@ -97,10 +97,10 @@ fun DeviceInformation(device: Device, modifier: Modifier = Modifier, currentUser
             val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
             val formattedDate = zonedDateTime.format(formatter)
             InformationRow(
-                title = stringResource(R.string.device_info_latest_location),
+                title = stringResource(R.string.device_information_latest_location),
                 value = formattedDate,
                 icon = Icons.Outlined.AccessTime,
-                iconDescription = stringResource(R.string.device_info_latest_location),
+                iconDescription = stringResource(R.string.device_information_latest_location),
             )
         }
     }

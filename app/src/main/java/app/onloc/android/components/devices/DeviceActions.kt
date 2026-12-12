@@ -70,28 +70,28 @@ fun DeviceActions(
     ) {
         if (device.canRing == true) {
             ActionButton(
-                label = stringResource(R.string.device_actions_ring),
+                label = stringResource(R.string.device_action_ring),
                 imageVector = Icons.Outlined.RingVolume,
                 onClick = { onRing(device) },
             )
         }
         if (device.canLock == true) {
             ActionButton(
-                label = stringResource(R.string.device_actions_lock),
+                label = stringResource(R.string.device_action_lock),
                 imageVector = Icons.Outlined.Lock,
                 onClick = { lockDialogOpened = true },
             )
         }
         if (device.canFlash == true) {
             ActionButton(
-                label = stringResource(R.string.device_actions_flash),
+                label = stringResource(R.string.device_action_flash),
                 imageVector = Icons.Outlined.FlashlightOn,
                 onClick = { onFlash(device) },
             )
         }
         device.latestLocation?.let {
             ActionButton(
-                label = stringResource(R.string.device_actions_navigate),
+                label = stringResource(R.string.device_action_navigate),
                 imageVector = Icons.Outlined.Route,
                 onClick = { onNavigate(it) },
             )
@@ -119,7 +119,7 @@ fun DeviceActions(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(R.string.generic_close_button),
+                            contentDescription = stringResource(R.string.action_close),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
                     }
@@ -137,7 +137,7 @@ fun DeviceActions(
                         },
                         modifier = Modifier.align(Alignment.End),
                     ) {
-                        Text(text = stringResource(R.string.device_actions_lock))
+                        Text(text = stringResource(R.string.device_action_lock))
                     }
                 }
             }

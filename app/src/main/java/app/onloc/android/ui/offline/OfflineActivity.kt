@@ -97,7 +97,7 @@ fun OfflineScreen(viewModel: OfflineViewModel, modifier: Modifier = Modifier) {
                 if (state == OfflineState.Retrying) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
                 } else {
-                    Text(stringResource(R.string.offline_retry_button_label))
+                    Text(stringResource(R.string.offline_retry_action))
                 }
             }
 
@@ -110,7 +110,7 @@ fun OfflineScreen(viewModel: OfflineViewModel, modifier: Modifier = Modifier) {
                 onClick = { viewModel.logout() },
                 enabled = state != OfflineState.Retrying,
             ) {
-                Text(stringResource(R.string.offline_logout_button_label))
+                Text(stringResource(R.string.offline_logout_action))
             }
         }
     }

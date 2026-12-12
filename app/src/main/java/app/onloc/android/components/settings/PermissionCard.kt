@@ -45,9 +45,9 @@ fun PermissionCard(name: String, isGranted: Boolean, onGrantClick: () -> Unit, m
         ) {
             Text(
                 if (isGranted) {
-                    stringResource(R.string.permissions_granted_button_label)
+                    stringResource(R.string.permissions_granted_status)
                 } else {
-                    stringResource(R.string.permissions_grant_button_label)
+                    stringResource(R.string.permissions_grant_action)
                 },
             )
         }
