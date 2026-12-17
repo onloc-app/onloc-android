@@ -87,7 +87,6 @@ class LocationViewModel(application: Application) : AndroidViewModel(application
     fun setLocationUpdateInterval(interval: Int) {
         _locationUpdateInterval.value = interval
         servicePreferences.locationUpdatesInterval = interval
-        restartLocationServiceIfRunning()
     }
 
     private val _realTime = MutableStateFlow(servicePreferences.realtime)
@@ -95,7 +94,6 @@ class LocationViewModel(application: Application) : AndroidViewModel(application
     fun setRealTime(realTime: Boolean) {
         _realTime.value = realTime
         servicePreferences.realtime = realTime
-        restartLocationServiceIfRunning()
     }
 
     private val _quality = MutableStateFlow(servicePreferences.quality)
@@ -103,7 +101,6 @@ class LocationViewModel(application: Application) : AndroidViewModel(application
     fun setQuality(quality: Int) {
         _quality.value = quality
         servicePreferences.quality = quality
-        restartLocationServiceIfRunning()
     }
 
     val storedServerUrl: String? get() = appPreferences.getServerUrl()
@@ -210,11 +207,6 @@ class LocationViewModel(application: Application) : AndroidViewModel(application
         DeviceConnectionManager.selectDevice(context, id)
         selectedDeviceId.value = id
     }
-
-    private fun restartLocationServiceIfRunning() {
-        if (LocationService.running.value) ServiceManager.startLocationServiceIfAllowed(context)
-    }
-
     fun startLocationService() {
         ServiceManager.startLocationServiceIfAllowed(context)
     }
