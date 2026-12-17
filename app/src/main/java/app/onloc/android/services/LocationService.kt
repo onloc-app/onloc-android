@@ -186,15 +186,24 @@ class LocationService : Service() {
         stopSelf()
     }
 
-    override fun onCreate() {
-        super.onCreate()
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val started = runCatching {
+            startForeground(
+                START_LOCATION_SERVICE_NOTIFICATION_ID,
+                createStartLocationServiceNotification(this),
+            )
+        }
+        if (started.isFailure) {
+            Log.e("LocationService", "Couldn't start in foreground", started.exceptionOrNull())
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
+        stopLocationUpdates()
         requestLocation()
-        startForeground(
-            START_LOCATION_SERVICE_NOTIFICATION_ID,
-            createStartLocationServiceNotification(this),
-        )
 
         running.value = true
+        return START_STICKY
     }
 
     override fun onDestroy() {
