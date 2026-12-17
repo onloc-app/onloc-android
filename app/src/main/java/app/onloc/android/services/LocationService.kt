@@ -191,14 +191,12 @@ class LocationService : Service() {
                 createStartLocationServiceNotification(this),
             )
         }
-        // Android doesn't allow a location FGS to start from the background, e.g. when it restarts a killed service
         if (started.isFailure) {
             Log.e("LocationService", "Couldn't start in foreground", started.exceptionOrNull())
             stopSelf()
             return START_NOT_STICKY
         }
 
-        // Called again when the settings change, so drop the old request
         stopLocationUpdates()
         requestLocation()
 
