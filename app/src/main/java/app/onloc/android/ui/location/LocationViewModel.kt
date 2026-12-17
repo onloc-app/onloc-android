@@ -38,7 +38,6 @@ import app.onloc.android.models.Location
 import app.onloc.android.models.User
 import app.onloc.android.models.api.tokens.DeleteTokenRequest
 import app.onloc.android.services.DeviceConnectionManager
-import app.onloc.android.services.LocationService
 import app.onloc.android.services.ServiceManager
 import app.onloc.android.services.SocketManager
 import kotlinx.coroutines.CoroutineScope
@@ -207,6 +206,7 @@ class LocationViewModel(application: Application) : AndroidViewModel(application
         DeviceConnectionManager.selectDevice(context, id)
         selectedDeviceId.value = id
     }
+
     fun startLocationService() {
         ServiceManager.startLocationServiceIfAllowed(context)
     }
