@@ -84,4 +84,10 @@
     <string name="location_quality_option_high_accuracy">Hoog</string>
     <string name="location_quality_option_balanced">Acculading</string>
     <string name="location_quality_option_low_power">Laag</string>
+    <string name="main_no_unified_push_warning">Unified Push is niet ingesteld. Dit apparaat kan geen externe opdrachten ontvangen.</string>
+    <string name="permissions_learn_more_action">Lees verder</string>
+    <string name="permissions_registered_status">Geregistreerd</string>
+    <string name="permissions_flash_title">Flash apparaat</string>
+    <string name="permissions_flash_description">Schakelt de zaklamp voor korte tijd in of uit.</string>
+    <string name="permissions_unified_push_label">Unified Push</string>
 </resources>
