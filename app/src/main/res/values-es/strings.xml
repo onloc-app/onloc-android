@@ -1,58 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="action_close">Cerca</string>
-    <string name="main_location_service_label">Servicio de localización</string>
-    <string name="settings_title">Ajustes</string>
-    <string name="permissions_title">Características y Permisos</string>
-    <string name="settings_upload_interval_label">Interval entre subidas</string>
-    <string name="settings_realtime_updates_label">Utilice actualizaciones en tiempo
-        real</string>
-    <string name="offline_title">Se perdió la conexión con el servidor</string>
-    <string name="offline_retry_action">Reintentar</string>
-    <string name="offline_logout_action">Cerrar sesión</string>
-    <string name="permissions_background_location_title">Ubicación del fondo</string>
-    <string name="permissions_background_location_description">Permite que la aplicación comparta la
-        ubicación del dispositivo con el servidor incluso cuando la aplicación no esté en uso.</string>
-    <string name="permissions_notifications_label">Notificaciones</string>
-    <string name="permissions_location_label">Ubicación</string>
-    <string name="permissions_do_not_disturb_label">No perturbar el acceso</string>
-    <string name="permissions_overlay_label">Mostrar sobre otras aplicaciones</string>
-    <string name="permissions_ring_title">Anillo sobre el aire</string>
-    <string name="permissions_ring_description">La aplicación escuchará los comandos del servidor y
-        el anillo cuando se lo ordene.</string>
-    <string name="permissions_grant_action">Conceder</string>
-    <string name="permissions_granted_status">Concedido</string>
-    <string name="permissions_admin_label">Administrador del dispositivo</string>
-    <string name="permissions_lock_title">Bloquear dispositivo</string>
-    <string name="permissions_lock_description">Permite que la aplicación cierre remotamente el
-        dispositivo si se pierde o se roba.</string>
-    <string name="service_location_channel_name">Servicio de localización</string>
-    <string name="service_location_started_notification_title">Servicio de ubicación Empezó</string>
-    <string name="service_location_started_notification_text">Seguimiento de su ubicación en el
-        fondo</string>
-    <string name="service_location_stopped_notification_title">Servicio de ubicación detenido</string>
-    <string name="service_location_stopped_notification_text">Se ha detenido el servicio de
-        localización</string>
-    <string name="lock_screen_notification_title">Información</string>
     <string name="app_name">Onloc</string>
-    <string name="location_activity_title">Actividad de localización</string>
-    <string name="login_activity_title">Actividad de inicio</string>
-    <string name="ringer_activity_title">Actividad de campanero</string>
+
+    <string name="location_activity_title">Actividad de ubicación</string>
+    <string name="login_activity_title">Actividad de inicio de sesión</string>
+    <string name="ringer_activity_title">Actividad de timbre</string>
     <string name="offline_activity_title">Actividad sin conexión</string>
+
     <string name="login_username_label">Nombre de usuario</string>
     <string name="login_password_label">Contraseña</string>
     <string name="login_url_label">URL del servidor</string>
     <string name="login_found_servers_action">Mostrar servidores encontrados</string>
-    <string name="login_found_servers_title">Funda servidores</string>
+    <string name="login_found_servers_title">Servidores encontrados</string>
     <string name="login_title">Onloc</string>
-    <string name="login_description">Entra en una instancia</string>
+    <string name="login_description">Inicie sesión en una instancia</string>
     <string name="login_submit_action">Iniciar sesión</string>
-    <string name="login_invalid_credentials_error">Credenciales inválidos</string>
+    <string name="login_invalid_credentials_error">Credenciales inválidas</string>
     <string name="login_server_error">Error del servidor (%1$d)</string>
+    <string name="login_network_discovery_label">Activar la detección de red</string>
+    <string name="login_continue_action">Continuar</string>
+    <string name="login_url_required_error">La URL es obligatoria</string>
+    <string name="login_invalid_url_error">URL inválida</string>
+    <string name="login_username_required_error">El nombre de usuario es obligatorio</string>
+    <string name="login_password_required_error">La contraseña es obligatoria</string>
+    <string name="login_selected_server_label">Servidor seleccionado</string>
+
     <string name="main_title">Onloc</string>
     <string name="main_service_status_no_selection">No se ha seleccionado ningún dispositivo</string>
-    <string name="main_service_status_missing_permissions">Permisos obligatorios desaparecidos</string>
-    <string name="main_device_selection_action">Seleccione un dispositivo</string>
+    <string name="main_service_status_missing_permissions">Faltan permisos obligatorios</string>
+    <string name="main_location_service_stopped_warning">El servicio de ubicación se ha detenido.
+        Sus datos no se están subiendo.</string>
+    <string name="main_no_unified_push_warning">Unified Push no está configurado. Este dispositivo
+        no puede recibir comandos remotos.</string>
+    <string name="main_device_selection_action">Seleccionar un dispositivo</string>
     <string name="account_title">Cuenta</string>
     <string name="account_logout_action">Cerrar sesión</string>
+    <string name="device_action_ring">Hacer sonar</string>
+    <string name="device_action_lock">Bloquear</string>
+    <string name="device_action_flash">Destello</string>
+    <string name="device_action_navigate">Trazar ruta</string>
+    <string name="main_location_service_label">Servicio de ubicación</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="permissions_title">Características y permisos</string>
+    <string name="action_close">Cerrar</string>
+    <string name="device_actions_title">Acciones</string>
+    <string name="device_information_title">Información</string>
+
+    <string name="settings_upload_interval_label">Intervalo entre subidas</string>
+    <string name="settings_realtime_updates_label">Usar actualizaciones en tiempo real</string>
+    <string name="settings_location_quality_label">Calidad de ubicación</string>
+
+    <string name="location_quality_option_high_accuracy">Alta</string>
+    <string name="location_quality_option_balanced">Equilibrada</string>
+    <string name="location_quality_option_low_power">Baja</string>
+
+    <!-- Offline -->
+    <string name="offline_title">Se perdió la conexión con el servidor</string>
+    <string name="offline_retry_action">Reintentar</string>
+    <string name="offline_logout_action">Cerrar sesión</string>
+
+    <!-- Permissions -->
+    <string name="permissions_background_location_title">Ubicación en segundo plano</string>
+    <string name="permissions_background_location_description">Permite que la aplicación comparta la
+        ubicación de su dispositivo con el servidor incluso cuando no esté en uso.</string>
+    <string name="permissions_notifications_label">Notificaciones</string>
+    <string name="permissions_location_label">Ubicación</string>
+    <string name="permissions_do_not_disturb_label">Acceso a No molestar</string>
+    <string name="permissions_overlay_label">Mostrar sobre otras aplicaciones</string>
+    <string name="permissions_ring_title">Hacer sonar el dispositivo</string>
+    <string name="permissions_ring_description">La aplicación escuchará los comandos del servidor y
+        sonará cuando se lo ordene.</string>
+    <string name="permissions_grant_action">Conceder</string>
+    <string name="permissions_granted_status">Concedido</string>
+    <string name="permissions_learn_more_action">Más información</string>
+    <string name="permissions_registered_status">Registrado</string>
+    <string name="permissions_admin_label">Administrador del dispositivo</string>
+    <string name="permissions_lock_title">Bloquear dispositivo</string>
+    <string name="permissions_lock_description">Permite que la aplicación bloquee remotamente el
+        dispositivo si se pierde o se roba.</string>
+    <string name="permissions_flash_title">Hacer parpadear el dispositivo</string>
+    <string name="permissions_flash_description">Enciende y apaga la linterna durante un breve
+        período.</string>
+    <string name="permissions_unified_push_label">Unified Push</string>
+    <string name="permissions_battery_optimization_title">Desactivar la optimización de batería</string>
+    <string name="permissions_battery_optimization_description">La optimización de batería puede
+        detener la aplicación mientras funciona en segundo plano. Esto detendrá las funciones
+        principales de la aplicación, como el rastreo de ubicación en segundo plano y el control
+        remoto.</string>
+    <string name="permissions_battery_optimization_action">Desactivar</string>
+
+    <!-- Services -->
+    <string name="service_location_channel_name">Servicio de ubicación</string>
+    <string name="service_location_started_notification_title">Servicio de ubicación iniciado</string>
+    <string name="service_location_started_notification_text">Rastreando su ubicación en segundo
+        plano</string>
+    <string name="service_location_stopped_notification_title">Servicio de ubicación detenido</string>
+    <string name="service_location_stopped_notification_text">Se ha detenido el servicio de
+        ubicación</string>
+
+    <string name="lock_screen_notification_title">Información</string>
+
+    <!-- Device information -->
+    <string name="device_information_battery_level">Nivel de batería</string>
+    <string name="device_information_charging">Cargando</string>
+    <string name="device_information_owner">Propietario</string>
+    <string name="device_information_latest_location">Última ubicación</string>
+
+    <!-- Generic values -->
+    <string name="common_true">Verdadero</string>
+    <string name="common_false">Falso</string>
 </resources>

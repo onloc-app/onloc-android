@@ -84,4 +84,24 @@
     <string name="device_information_latest_location">Dernière localisation</string>
     <string name="common_true">Vrai</string>
     <string name="common_false">Faux</string>
+    <string name="login_network_discovery_label">Activer la découverte du réseau</string>
+    <string name="login_continue_action">Continuer</string>
+    <string name="login_url_required_error">L\'URL est requise</string>
+    <string name="login_invalid_url_error">URL invalide</string>
+    <string name="login_username_required_error">Nom d\'utilisateur requis</string>
+    <string name="login_password_required_error">Mot de passe requis</string>
+    <string name="login_selected_server_label">Serveur sélectionné</string>
+    <string name="main_no_unified_push_warning">Unified Push n\'est pas configuré. Cet appareil ne
+        peut pas recevoir de commandes à distance.</string>
+    <string name="device_actions_title">Actions</string>
+    <string name="device_information_title">Informations</string>
+    <string name="settings_location_quality_label">Qualité de la localisation</string>
+    <string name="location_quality_option_high_accuracy">Élevée</string>
+    <string name="location_quality_option_balanced">Équilibrée</string>
+    <string name="location_quality_option_low_power">Faible</string>
+    <string name="permissions_learn_more_action">En savoir plus</string>
+    <string name="permissions_registered_status">Enregistré</string>
+    <string name="permissions_flash_title">Faire clignoter l\'appareil</string>
+    <string name="permissions_flash_description">Active la lampe torche pendant une courte période.</string>
+    <string name="permissions_unified_push_label">Unified Push</string>
 </resources>
