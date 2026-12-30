@@ -83,4 +83,10 @@
     <string name="permissions_ring_title">Starte Klingeln</string>
     <string name="device_information_owner">Eigentümer</string>
     <string name="common_true">Korrekt</string>
+    <string name="main_no_unified_push_warning">Unified Push ist nicht eingerichtet. Dieses Gerät kann keine Fernbefehle empfangen.</string>
+    <string name="permissions_learn_more_action">Mehr erfahren</string>
+    <string name="permissions_registered_status">Eingetragen</string>
+    <string name="permissions_flash_title">Flash Gerät</string>
+    <string name="permissions_flash_description">Schaltet die Taschenlampe für kurze Zeit ein oder aus.</string>
+    <string name="permissions_unified_push_label">Unified Push</string>
 </resources>
